@@ -460,6 +460,9 @@ def _listed_bit(note: str, buyer: str) -> str:
         return f"Campus under contract ({buyer})"
     if buyer and "approved selling" in lowered:
         return f"Campus sale to {buyer} approved"
+    # A still-unsold main campus stays a brokerage listing even when a parcel sale was approved.
+    if buyer and "unsold" in lowered:
+        return f"Campus for sale ({buyer})"
     if buyer and ("motion to confirm" in lowered or "pending court confirmation" in lowered):
         return f"Campus sale pending court confirmation ({buyer})"
     if buyer and ("approved the sale" in lowered or "approved sale of" in lowered):

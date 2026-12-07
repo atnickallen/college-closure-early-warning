@@ -764,8 +764,13 @@ def test_nov9_limestone_and_anna_maria_are_current_and_the_top_50_is_unchanged()
     assert "HTC Global Services" in lime
     assert "Nov 12, 2026" in lime
     assert "Nov 20, 2026" in lime
-    assert "confirmed" not in lime.lower()
-    assert "approved" not in lime.lower()
+    assert "core campus" in lime.lower()
+    assert "confirmation order is not on the docket" in lime.lower()
+    assert "core campus sale was confirmed" not in lime.lower()
+    assert "core campus sale was approved" not in lime.lower()
+    assert "core campus sale was closed" not in lime.lower()
+    assert "sale was confirmed" not in lime.lower()
+    assert "sale was approved" not in lime.lower()
     assert "docketbird.com/court-cases/First-National-Bank-of-Pennsylvania-v-Limestone-University" in lime
 
     anna = by_id.loc[164492]
@@ -942,8 +947,13 @@ def test_nov23_status_labels_and_prices():
     limestone = by_id.loc["218238"]
     lime = " ".join(limestone[["status_detail", "sold_listed_details", "status_badge", "source_url"]].astype(str))
     assert limestone["status_badge"] == "Closed · Campus sale pending court confirmation (HTC Global Services)"
-    assert "confirmed" not in lime.lower()
-    assert "approved" not in lime.lower()
+    assert "confirmed" not in limestone["status_badge"].lower()
+    assert "approved" not in limestone["status_badge"].lower()
+    assert "core campus" in lime.lower()
+    assert "confirmation order is not on the docket" in lime.lower()
+    assert "sale was confirmed" not in lime.lower()
+    assert "sale was approved" not in lime.lower()
+    assert "core campus sale was closed" not in lime.lower()
     assert "Nov 12, 2026" in lime
     assert "Nov 20, 2026" in lime
 
@@ -973,6 +983,64 @@ def test_nov23_status_labels_and_prices():
     assert "Tywana Hemby" in paine["status_detail"]
     assert "Nov 10, 2026" in paine["status_detail"]
     assert "paine-college-president-lester-a-mccorn-resigns" in paine["source_url"]
+
+
+def test_dec7_limestone_core_campus_is_not_treated_as_closed_and_anna_maria_lot_is_restored():
+    """Dec 7 notes keep the pending Limestone label and the Anna Maria listing label."""
+    current = pd.read_csv(ROOT / "outputs" / "status_current.csv", dtype=str).fillna("")
+    libraries = pd.read_csv(ROOT / "outputs" / "top50_libraries.csv", dtype=str)
+    assert list(libraries["residential_rank"].astype(int)) == list(range(1, 51))
+    assert int(libraries.loc[libraries["residential_rank"].astype(int) == 50, "unitid"].iloc[0]) == 213367
+    by_id = _by_unitid(current)
+
+    limestone = by_id.loc[218238]
+    lime = " ".join(
+        limestone[["status_detail", "sold_listed_details", "status_badge", "source_url"]].astype(str)
+    )
+    assert limestone["status_badge"] == "Closed · Campus sale pending court confirmation (HTC Global Services)"
+    assert limestone["checked_at"] == "2026-12-07"
+    assert limestone["sale_price_published"] == "$10.5M"
+    assert "Magistrate Judge William S. Brown" in lime
+    assert "7:26-cv-01274" in lime
+    assert "did not object" in lime
+    assert "motion [104]" in lime
+    assert "Griffiths Apartments" in lime
+    assert "1113 College St" in lime
+    assert "price is not shown" in lime.lower() or "price not shown" in lime.lower()
+    assert "wyff4.com/article/limestone-university-campus-offer-made/74346608" in lime
+    assert "core campus" in lime.lower()
+    assert "confirmation order is not on the docket" in lime.lower()
+    assert "sale was confirmed" not in lime.lower()
+    assert "sale was approved" not in lime.lower()
+    assert "core campus sale was closed" not in lime.lower()
+    assert "confirmed" not in limestone["status_badge"].lower()
+    assert "approved" not in limestone["status_badge"].lower()
+    assert "jasper" not in lime.lower()
+    assert "reconsideration" not in lime.lower()
+
+    anna = by_id.loc[164492]
+    anna_text = " ".join(
+        anna[["status_detail", "sold_listed_details", "source_url", "buyer_or_broker", "sale_price_published", "status_badge"]].astype(str)
+    )
+    assert anna["status_badge"] == "Closed · Campus for sale (Kelleher & Sadowsky)"
+    assert anna["checked_at"] == "2026-12-07"
+    assert anna["sale_price_published"] == ""
+    assert anna["buyer_or_broker"] == "Kelleher & Sadowsky"
+    assert "Dec 1–22, 2026" in anna_text or "Dec 1-22, 2026" in anna_text
+    assert "degree-granting authority" in anna_text
+    assert "December 2026" in anna_text
+    assert "asking price is unlisted" in anna_text.lower() or "asking price unlisted" in anna_text.lower()
+    assert "no buyer" in anna_text.lower()
+    assert "$100K" in anna_text
+    assert "Nov 16, 2026" in anna_text
+    assert "David Roy" in anna_text
+    assert "2.4-acre" in anna_text
+    assert "$175,000" in anna_text
+    assert "92640505007" in anna_text
+    assert "Public-Notice-Anna-Maria-College-Revocation.pdf" in anna_text
+    assert "rimarketplace.com/listing/128503/other/paxton/ma" in anna_text
+    assert 218238 not in set(libraries["unitid"].astype(int))
+    assert 164492 not in set(libraries["unitid"].astype(int))
 
 
 def test_run_status_check_does_not_rewrite_the_curated_file(tmp_path):
