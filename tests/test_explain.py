@@ -185,9 +185,11 @@ def test_committed_explanations_cover_the_residential_top_50():
     top_status = status[pd.to_numeric(status["unitid"], errors="coerce").isin(set(libraries["unitid"].astype(int)))]
     webster = top_status[top_status["unitid"].astype(int) == 179894]
     paine = top_status[top_status["unitid"].astype(int) == 140720]
-    rest = top_status[~top_status["unitid"].astype(int).isin({179894, 140720})]
-    assert webster["checked_at"].astype(str).str.startswith("2026-10-26").all()
-    assert paine["checked_at"].astype(str).str.startswith("2026-11-23").all()
+    wheeling = top_status[top_status["unitid"].astype(int) == 238078]
+    rest = top_status[~top_status["unitid"].astype(int).isin({179894, 140720, 238078})]
+    assert webster["checked_at"].astype(str).str.startswith("2026-12-14").all()
+    assert paine["checked_at"].astype(str).str.startswith("2026-12-14").all()
+    assert wheeling["checked_at"].astype(str).str.startswith("2026-12-14").all()
     assert rest["checked_at"].astype(str).str.startswith("2026-10-19").all()
     assert top_status["source_url"].astype(str).str.contains("http").all()
     assert "$52.5M" in page

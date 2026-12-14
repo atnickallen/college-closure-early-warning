@@ -355,6 +355,27 @@ def test_listed_badge_and_unpublished_buyer():
         }
     )
     assert wind_down == "Open · Closure ordered by summer 2028 (PASSHE wind-down plan)"
+    dollar_sale = status_badge(
+        {
+            "status": "operating",
+            "property_disposition": "listed",
+            "buyer_or_broker": "Fayette County Educational Authority",
+            "sale_price_published": "$1",
+            "status_detail": "Trustees approved the sale for $1.",
+            "sold_listed_details": "",
+        }
+    )
+    assert dollar_sale == "Open · Campus sale approved ($1, Fayette County Educational Authority)"
+    part = status_badge(
+        {
+            "status": "operating",
+            "property_disposition": "listed",
+            "buyer_or_broker": "Quad at Doble, Cushman & Wakefield",
+            "status_detail": "Part of the campus is for sale.",
+            "sold_listed_details": "",
+        }
+    )
+    assert part == "Open · Part of campus for sale (Quad at Doble, Cushman & Wakefield)"
     still_open = status_badge(
         {
             "status": "operating",
@@ -576,7 +597,8 @@ def test_oct26_status_facts_keep_the_residential_ranking():
     assert "letter-from-keane-to-webster-groves.php" in webster_text
     assert "Savoy" not in webster_text
     assert "Weiler" not in webster_text
-    assert "demolition" not in webster_text.lower()
+    assert "Dec 15, 2026" in webster_text
+    assert "HPC081126-1" in webster_text
 
     anna = by_id.loc[164492]
     anna_text = " ".join(anna[["status_detail", "sold_listed_details", "source_url"]].astype(str))
@@ -852,13 +874,11 @@ def test_nov16_status_rows_leave_the_top_50_unchanged():
     asl_text = asl["status_detail"] + " " + asl["sold_listed_details"] + " " + asl["source_url"]
     assert asl["status"] == "operating"
     assert "University of Pikeville" in asl_text
-    assert "no meeting date" in asl_text.lower()
-    assert "December" in asl_text
-    assert "6-1" in asl_text
+    assert "Dec 8, 2026" in asl_text
     assert "$3.4M" in asl_text
     assert asl["sale_price_published"] == ""
-    assert "no clawback" in asl_text.lower()
-    assert "cardinalnews.org/2026/11/09/months-after-throwing-beleaguered-law-school-a-financial-lifeline" in asl_text
+    assert "not a completed merger" in asl_text.lower()
+    assert "appalachian-school-of-law-votes-to-officially-begin-merger-process" in asl_text
     assert 432348 not in library_ids
 
     assert by_id.loc[214829, "status_badge"] == "Open · Campus sale to York College of Pennsylvania approved"
@@ -921,13 +941,12 @@ def test_nov23_status_labels_and_prices():
         bacone[["status_detail", "sold_listed_details", "source_url", "sale_price_published", "status_badge"]].astype(str)
     )
     assert bacone["status"] == "closed"
-    assert bacone["sale_price_published"] == ""
-    assert "final price is not published" in bacone_text.lower()
-    assert "$200,000" in bacone_text
-    assert "148-acre" in bacone_text
-    assert "Nov 18, 2026" in bacone_text
+    assert bacone["sale_price_published"] == "$5.4M"
+    assert "$5.4M" in bacone_text
+    assert "about 67 acres" in bacone_text
     assert bacone["status_badge"] == "Closed · Campus sale court-approved (Oppenheimer Development Properties)"
     assert "article_aac6baf7-8970-4b04-8342-5f72b6fc2443" in bacone_text
+    assert "court-approves-54m-bankruptcy-sale-of-bacone-college-assets/875691" in bacone_text
 
     landing = by_id.loc["161208"]
     assert landing["status_badge"] == "Closed · Building sale agreed (Biddeford Regional Center of Technology)"
@@ -1041,6 +1060,129 @@ def test_dec7_limestone_core_campus_is_not_treated_as_closed_and_anna_maria_lot_
     assert "rimarketplace.com/listing/128503/other/paxton/ma" in anna_text
     assert 218238 not in set(libraries["unitid"].astype(int))
     assert 164492 not in set(libraries["unitid"].astype(int))
+
+
+def test_dec14_status_notes_and_top50_rank():
+    """Dec 14 notes are current, and the published top 50 order is unchanged."""
+    current = pd.read_csv(ROOT / "outputs" / "status_current.csv", dtype=str).fillna("")
+    libraries = pd.read_csv(ROOT / "outputs" / "top50_libraries.csv", dtype=str)
+    assert list(libraries["residential_rank"].astype(int)) == list(range(1, 51))
+    assert int(libraries.loc[libraries["residential_rank"].astype(int) == 8, "unitid"].iloc[0]) == 179894
+    assert int(libraries.loc[libraries["residential_rank"].astype(int) == 18, "unitid"].iloc[0]) == 238078
+    assert int(libraries.loc[libraries["residential_rank"].astype(int) == 44, "unitid"].iloc[0]) == 140720
+    assert int(libraries.loc[libraries["residential_rank"].astype(int) == 50, "unitid"].iloc[0]) == 213367
+    by_id = _by_unitid(current)
+    by_name = current.set_index(current["inst_name"])
+
+    webster = by_id.loc[179894]
+    webster_text = webster["status_detail"] + " " + webster["sold_listed_details"] + " " + webster["source_url"]
+    assert webster["property_disposition"] == "listed"
+    assert webster["buyer_or_broker"] == ""
+    assert webster["status_badge"] == "Open · Campus listed for sale"
+    assert webster["checked_at"] == "2026-12-14"
+    assert "Dec 15, 2026" in webster_text
+    assert "6:30 p.m." in webster_text
+    assert "HPC081126-1" in webster_text
+    assert "455 E. Lockwood Ave" in webster_text
+    assert "no asking price" in webster_text.lower()
+    assert "no buyer" in webster_text.lower()
+    assert "AgendaCenter/ViewFile/Agenda/_12152026-2312" in webster_text
+    assert "Savoy" not in webster_text
+
+    paine = by_id.loc[140720]
+    assert paine["status"] == "operating"
+    assert paine["status_badge"] == "Open"
+    assert paine["checked_at"] == "2026-12-14"
+    assert "Dec 9, 2026" in paine["status_detail"]
+    assert "New Day" in paine["status_detail"]
+    assert "Tywana Hemby" in paine["status_detail"]
+    assert "paine-college-rightsize-workforce-address-debt" in paine["source_url"]
+
+    wheeling = by_id.loc[238078]
+    assert wheeling["status"] == "operating"
+    assert wheeling["status_badge"] == "Open"
+    assert wheeling["checked_at"] == "2026-12-14"
+    assert "Dec 11, 2026" in wheeling["status_detail"]
+    assert "executive session" in wheeling["status_detail"].lower()
+    assert "no decisions or motions" in wheeling["status_detail"].lower()
+    assert "Bluefield State" in wheeling["status_detail"]
+    assert "Glenville State" in wheeling["status_detail"]
+    assert "hepc-has-closed-door-meetings" in wheeling["source_url"]
+
+    def sale(name, buyer, price):
+        row = by_name.loc[name]
+        text = row["status_detail"] + " " + row["source_url"] + " " + row["status_badge"]
+        assert row["unitid"] == ""
+        assert row["status"] == "operating"
+        assert row["sale_price_published"] == price
+        assert row["buyer_or_broker"] == buyer
+        assert row["checked_at"] == "2026-12-14"
+        assert row["status_badge"] == f"Open · Campus sale approved ({price}, {buyer})"
+        assert "Dec 11, 2026" in text
+        assert "spring 2027" in text
+        assert "trustees-approve-sale-penn-state-fayette-mont-alto-and-new-kensington-campus" in text
+        return text
+
+    sale("Penn State Fayette", "Fayette County Educational Authority", "$1")
+    sale("Penn State Mont Alto", "Pennsylvania DCNR", "$1")
+    sale("Penn State New Kensington", "Westmoreland County Industrial Development Corporation", "$1")
+    wilkes = sale("Penn State Wilkes-Barre", "Misericordia University", "$5.25M")
+    assert "HGC Development" in wilkes
+
+    mansfield = by_name.loc["Commonwealth University of Pennsylvania - Mansfield campus"]
+    mansfield_text = mansfield["status_detail"] + " " + mansfield["status_badge"] + " " + mansfield["source_url"]
+    assert mansfield["status_badge"] == "Open · Closure ordered by summer 2028 (PASSHE wind-down plan)"
+    assert mansfield["checked_at"] == "2026-12-14"
+    assert "Dec 16, 2026" in mansfield_text
+    assert "8:30 a.m." in mansfield_text
+    assert "preliminary injunction" in mansfield_text
+    assert "Dec 10, 2026" in mansfield_text
+    assert "the vote happened" not in mansfield_text.lower()
+    assert "voted to close" not in mansfield_text.lower()
+    assert "five-northern-tier-counties-school-district-sue-to-block-mansfield" in mansfield_text
+
+    asl = by_id.loc[432348]
+    asl_text = asl["status_detail"] + " " + asl["source_url"]
+    assert asl["status"] == "operating"
+    assert asl["status_badge"] == "Open"
+    assert asl["checked_at"] == "2026-12-14"
+    assert "Dec 8, 2026" in asl_text
+    assert "pursue" in asl_text.lower()
+    assert "Grundy" in asl_text
+    assert "$3.4M" in asl_text
+    assert "not a completed merger" in asl_text.lower()
+    assert "appalachian-school-of-law-votes-to-officially-begin-merger-process" in asl_text
+
+    memphis = by_id.loc[220871]
+    memphis_text = " ".join(memphis[["status_detail", "sold_listed_details", "library_notes", "source_url", "status_badge"]].astype(str))
+    assert memphis["status"] == "closed"
+    assert memphis["sale_price_published"] == "$4.3M"
+    assert memphis["status_badge"] == "Closed · Campus for sale (Cushman & Wakefield/Commercial Advisors)"
+    assert "4.8-acre" in memphis_text
+    assert "Joseph Newburger House" in memphis_text
+    assert "80,000" in memphis_text
+    assert "Memphis City Seminary" in memphis_text
+    assert "article/68973" in memphis_text
+    assert "article/68944" in memphis_text
+
+    lesley = by_id.loc[166452]
+    lesley_text = lesley["status_detail"] + " " + lesley["source_url"] + " " + lesley["status_badge"]
+    assert lesley["status"] == "operating"
+    assert lesley["sale_price_published"] == "$74,000,000"
+    assert lesley["status_badge"] == "Open · Part of campus for sale (Quad at Doble, Cushman & Wakefield)"
+    assert "MLS #73592418" in lesley_text
+    assert "33 Everett St" in lesley_text
+    assert "quad-at-doble" in lesley_text
+
+    park = by_name.loc["National Park College"]
+    assert park["unitid"] == ""
+    assert park["status"] == "operating"
+    assert park["status_badge"] == "Open"
+    assert park["checked_at"] == "2026-12-14"
+    assert "Dec 1, 2026" in park["status_detail"]
+    assert "not open to private buyers" in park["status_detail"].lower()
+    assert "not a completed merger" in park["status_detail"].lower()
+    assert "university-of-arkansas-system-board-green-lights-merger-plans-with-national/876351" in park["source_url"]
 
 
 def test_run_status_check_does_not_rewrite_the_curated_file(tmp_path):
