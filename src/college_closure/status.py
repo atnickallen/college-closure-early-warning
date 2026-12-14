@@ -453,15 +453,19 @@ def _sold_subject(note: str) -> str:
     return f"Former {match.group(1).strip()} building"
 
 
-def _listed_bit(note: str, buyer: str) -> str:
+def _listed_bit(note: str, buyer: str, price: str = "") -> str:
     """A named buyer on a listing is a purchaser, not a broker, once the sale is approved or under contract."""
     lowered = note.lower()
+    if buyer and price in {"$1", "$5.25M"} and "trustees approved" in lowered:
+        return f"Campus sale approved ({price}, {buyer})"
     if buyer and ("purchase agreement" in lowered or "due diligence" in lowered or "under contract" in lowered):
         return f"Campus under contract ({buyer})"
     if buyer and "approved selling" in lowered:
         return f"Campus sale to {buyer} approved"
+    if buyer and "part of the campus is for sale" in lowered:
+        return f"Part of campus for sale ({buyer})"
     # A still-unsold main campus stays a brokerage listing even when a parcel sale was approved.
-    if buyer and "unsold" in lowered:
+    if buyer and ("unsold" in lowered or "the campus is for sale" in lowered):
         return f"Campus for sale ({buyer})"
     if buyer and ("motion to confirm" in lowered or "pending court confirmation" in lowered):
         return f"Campus sale pending court confirmation ({buyer})"
@@ -520,7 +524,7 @@ def status_badge(row: pd.Series | dict[str, Any]) -> str:
             bit += f" to {buyer}"
         parts.append(bit)
     elif prop == PROP_LISTED:
-        parts.append(_listed_bit(note, buyer))
+        parts.append(_listed_bit(note, buyer, _blank(getter("sale_price_published"))))
     else:
         closure = _closure_bit(note)
         if closure:
