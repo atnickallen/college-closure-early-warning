@@ -167,6 +167,37 @@ def _fmt_feature(name: str, value) -> str:
     return f"{number:.2f}"
 
 
+ENROLLMENT_CHANGE_FEATURES = {
+    "enr_pct_chg_1y",
+    "enr_pct_chg_5y",
+    "enr_pct_chg_10y",
+    "ftft_pct_chg_1y",
+    "staff_pct_chg_1y",
+    "staff_pct_chg_5y",
+    "operating_margin",
+    "operating_margin_chg_5y",
+}
+
+
+def driver_is_reason(feature: str, value, contribution) -> bool:
+    """A why-it-ranks bullet has to raise the score, and it cannot be a protective reading.
+
+    Enrollment growth, a positive margin, and a composite score of 1.5 or higher
+    are protective even when a tree assigns them a positive contribution.
+    """
+    contrib = _num(contribution)
+    if contrib is None or contrib <= 0:
+        return False
+    number = _num(value)
+    if feature in ENROLLMENT_CHANGE_FEATURES and number is not None and number > 0:
+        return False
+    if feature == "composite_score" and number is not None and number >= 1.5:
+        return False
+    if feature == "enr_decline_5y_gt30" and number is not None and float(number) == 0.0:
+        return False
+    return True
+
+
 def _public_driver(feature: str, phrase: str) -> bool:
     """Keep sentences that state the current figure. Drop process and history notes."""
     if feature in {"finance_from_parent", "composite_is_lagged"}:
@@ -352,7 +383,19 @@ def quality_flags(row: pd.Series, facts: dict) -> list[str]:
     return flags
 
 
-def suspected_artifact(flags: list[str], top_features: list[str]) -> tuple[bool, str]:
+def parent_artifact_reason(parent_name: str, parent_unitid) -> str:
+    name = (parent_name or "the parent campus").strip() or "the parent campus"
+    unit = _unitid(parent_unitid)
+    ident = f" ({unit})" if unit else ""
+    return (
+        f"Finance reported under parent {name}{ident}; "
+        "score driven by parent-filing flag, not the school's own finances"
+    )
+
+
+def suspected_artifact(flags: list[str], top_features: list[str], *, finance_from_parent: bool = False, parent_name: str = "", parent_unitid=None) -> tuple[bool, str]:
+    if finance_from_parent:
+        return True, parent_artifact_reason(parent_name, parent_unitid)
     text = " ".join(flags)
     drivers = set(top_features)
     missingness_drove = bool(drivers & {"miss_finance", "log_fte", "miss_composite", "fte_under_1000"})
@@ -386,10 +429,12 @@ def _year_label(value) -> str:
 
 def facts_html(summary: dict) -> str:
     """Endowment and enrollment, outside the collapsible score panel."""
-    endow = summary.get("endowment_market_value")
-    endow_year = _year_label(summary.get("endowment_year"))
-    per_fte = summary.get("endowment_per_fte_display")
-    endow_txt = money(endow) if _num(endow) is not None else "not reported"
+    scope = str(summary.get("endowment_scope") or "")
+    parent_filing = "parent" in scope.lower()
+    endow = None if parent_filing else summary.get("endowment_market_value")
+    endow_year = "" if parent_filing else _year_label(summary.get("endowment_year"))
+    per_fte = None if parent_filing else summary.get("endowment_per_fte_display")
+    endow_txt = "not reported for this campus" if parent_filing else (money(endow) if _num(endow) is not None else "not reported")
     if endow_year:
         endow_txt += f" (IPEDS finance {endow_year})"
     per_txt = money(per_fte) + " per FTE" if _num(per_fte) is not None else "per FTE not reported"
@@ -426,6 +471,8 @@ def why_panel_html(summary: dict, feature_rows: list[dict]) -> str:
     drivers = []
     for row in feature_rows or []:
         feature = str(row.get("feature") or "")
+        if not driver_is_reason(feature, row.get("raw_value"), row.get("contribution")):
+            continue
         phrase = _clean(row.get("plain_driver"))
         if not phrase:
             phrase = plain_driver(feature, row.get("raw_value"), row.get("data_year"))
@@ -881,12 +928,20 @@ def build_score_explanations(settings) -> tuple[pd.DataFrame, dict]:
             )
         phrases = []
         for item in feature_payloads:
+            if not driver_is_reason(item["feature"], item["value"], item["contribution"]):
+                continue
             if _public_driver(item["feature"], item["phrase"]):
                 phrases.append(item["phrase"])
             if len(phrases) == 3:
                 break
         flags = [flag for flag in quality_flags(row, facts) if _public_driver("", flag)]
-        artifact, reason = suspected_artifact(flags, [item["feature"] for item in feature_payloads[:3]])
+        artifact, reason = suspected_artifact(
+            flags,
+            [item["feature"] for item in feature_payloads[:3]],
+            finance_from_parent=bool(facts.get("finance_from_parent")),
+            parent_name=str(facts.get("system_filer_name") or ""),
+            parent_unitid=facts.get("finance_parent_unitid") or facts.get("system_filer_unitid"),
+        )
         if artifact:
             artifact_notes.append(
                 {
@@ -933,13 +988,13 @@ def build_score_explanations(settings) -> tuple[pd.DataFrame, dict]:
                     "data_quality_flags": " | ".join(flags),
                     "suspected_artifact": "yes" if artifact else "",
                     "artifact_reason": reason,
-                    "endowment_market_value": facts.get("endowment_market_value"),
-                    "endowment_year": facts.get("endowment_year"),
-                    "endowment_per_fte": facts.get("endowment_per_fte_display"),
-                    "endowment_scope": "IPEDS finance",
-                    "endowment_source": "IPEDS finance",
-                    "endowment_source_url": "",
-                    "endowment_note": "",
+                    "endowment_market_value": "" if facts.get("finance_from_parent") else facts.get("endowment_market_value"),
+                    "endowment_year": "" if facts.get("finance_from_parent") else facts.get("endowment_year"),
+                    "endowment_per_fte": "" if facts.get("finance_from_parent") else facts.get("endowment_per_fte_display"),
+                    "endowment_scope": "parent filing" if facts.get("finance_from_parent") else (facts.get("endowment_scope") or "this campus"),
+                    "endowment_source": facts.get("endowment_source") or "",
+                    "endowment_source_url": facts.get("endowment_source_url") or "",
+                    "endowment_note": facts.get("endowment_note") or "",
                     "system_filer_unitid": facts.get("system_filer_unitid", ""),
                     "fall_headcount": facts.get("fall_headcount"),
                     "fall_undergrad": facts.get("fall_undergrad"),
@@ -1003,28 +1058,38 @@ def explanations_markdown(frame: pd.DataFrame, meta: dict) -> str:
 
 
 def _markdown_facts(row: pd.Series) -> str:
-    endow = money(row.get("endowment_market_value")) or "not reported"
-    year = _year_label(row.get("endowment_year"))
-    year_txt = f" in {year}" if year else ""
-    per = money(row.get("endowment_per_fte"))
-    per_txt = f" ({per} per FTE)" if per else ""
+    scope = str(row.get("endowment_scope") or "")
+    if "parent" in scope.lower():
+        endow = "not reported for this campus"
+        year_txt = ""
+        per_txt = ""
+    else:
+        endow = money(row.get("endowment_market_value")) or "not reported"
+        year = _year_label(row.get("endowment_year"))
+        year_txt = f" in {year}" if year else ""
+        per = money(row.get("endowment_per_fte"))
+        per_txt = f" ({per} per FTE)" if per else ""
     fall = row.get("fall_headcount")
     fte = row.get("fte_count")
     change = row.get("fall_headcount_pct_change")
     trend = "Five-year fall headcount is not available."
     y0 = _year_label(row.get("fall_year_earlier"))
     y1 = _year_label(row.get("fall_year"))
-    if pd.notna(change) and pd.notna(row.get("fall_headcount_earlier")) and y0 and y1:
+    earlier_n = _num(row.get("fall_headcount_earlier"))
+    change_n = _num(change)
+    fall_n = _num(fall)
+    if change_n is not None and earlier_n is not None and y0 and y1 and fall_n is not None:
         trend = (
-            f"Fall headcount {float(row['fall_headcount_earlier']):,.0f} in {y0} "
-            f"versus {float(fall):,.0f} in {y1} ({float(change):+.0%})."
+            f"Fall headcount {earlier_n:,.0f} in {y0} "
+            f"versus {fall_n:,.0f} in {y1} ({change_n:+.0%})."
         )
-    grad = row.get("fall_grad")
-    grad_txt = f"{float(grad):,.0f}" if pd.notna(grad) else "not reported"
-    ug = row.get("fall_undergrad")
-    ug_txt = f"{float(ug):,.0f}" if pd.notna(ug) else "not reported"
-    fall_txt = f"{float(fall):,.0f}" if pd.notna(fall) else "not reported"
-    fte_txt = f"{float(fte):,.0f}" if pd.notna(fte) else "not reported"
+    grad = _num(row.get("fall_grad"))
+    grad_txt = f"{grad:,.0f}" if grad is not None else "not reported"
+    ug = _num(row.get("fall_undergrad"))
+    ug_txt = f"{ug:,.0f}" if ug is not None else "not reported"
+    fall_txt = f"{fall_n:,.0f}" if fall_n is not None else "not reported"
+    fte_n = _num(fte)
+    fte_txt = f"{fte_n:,.0f}" if fte_n is not None else "not reported"
     fall_year = _year_label(row.get("fall_year"))
     fte_year = _year_label(row.get("fte_year"))
     fall_when = f" in {fall_year}" if fall_year else ""

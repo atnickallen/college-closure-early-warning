@@ -85,6 +85,8 @@ def test_own_campus_yes_is_required_and_a_missing_row_is_not_confirmed():
     assert exclusion_reason(_row(own_campus="no")) == "no standalone campus"
     assert exclusion_reason(_row(own_campus="")) == "campus not confirmed"
     assert exclusion_reason(_row(status="closed", property_disposition="sold")) == ""
+    assert not acquisition_ready(_row(finance_from_parent=True))
+    assert exclusion_reason(_row(finance_from_parent=True)) == "finance reported under a parent campus"
 
 
 def test_walker_continues_past_the_watchlist_when_fifty_are_not_filled():

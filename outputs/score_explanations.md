@@ -2,19 +2,7 @@
 
 Federal data: 2023-24 IPEDS
 
-### 1. Saint Vincent Seminary (PA)
-
-Score 0.753.
-
-Endowment $146.7 million in 2023 ($1.6 million per FTE). Fall headcount 79 in 2024 (undergraduate not reported; graduate 79). FTE 89 in 2024. Fall headcount 61 in 2019 versus 79 in 2024 (+30%).
-
-Why it ranks here:
-
-- enrollment is about 89 FTE (2024)
-- there are 6.4 students per staff member (2024)
-- FTE enrollment changed +59% over ten years (2024)
-
-### 2. Boston Baptist College (MA)
+### 1. Boston Baptist College (MA)
 
 Score 0.617.
 
@@ -26,7 +14,7 @@ Why it ranks here:
 - state high-school graduates, 5-year change is -2% (2025)
 - enrollment is about 16 FTE (2024)
 
-### 3. University of Silicon Valley (CA)
+### 2. University of Silicon Valley (CA)
 
 Score 0.596.
 
@@ -38,7 +26,7 @@ Why it ranks here:
 - yield is 42% (2024)
 - net assets cover 0.0 years of expenses
 
-### 4. Central Penn College (PA)
+### 3. Central Penn College (PA)
 
 Score 0.537.
 
@@ -50,7 +38,7 @@ Why it ranks here:
 - 5 of the last 5 years show a negative margin
 - discount-rate change, 5 years is +9% (2023)
 
-### 5. Alverno College (WI)
+### 4. Alverno College (WI)
 
 Score 0.529.
 
@@ -62,7 +50,7 @@ Why it ranks here:
 - staff change, 1 year is -33% (2024)
 - FTE enrollment changed -18% in one year (2024)
 
-### 6. Spartan College of Aeronautics and Technology (OK)
+### 5. Spartan College of Aeronautics and Technology (OK)
 
 Score 0.506.
 
@@ -74,7 +62,7 @@ Why it ranks here:
 - there are 7.8 students per staff member (2024)
 - discount-rate change, 5 years is +3% (2023)
 
-### 7. Jacksonville College-Main Campus (TX)
+### 6. Jacksonville College-Main Campus (TX)
 
 Score 0.499.
 
@@ -86,7 +74,7 @@ Why it ranks here:
 - endowment covers 0.2 years of expenses, $3,422 per FTE (2023)
 - tuition is 47% of revenue (2023)
 
-### 8. Webster University (MO)
+### 7. Webster University (MO)
 
 Score 0.481.
 
@@ -98,7 +86,7 @@ Why it ranks here:
 - endowment covers 0.4 years of expenses, $10,745 per FTE (2023)
 - enrollment is about 6,380 FTE (2024)
 
-### 9. Montserrat College of Art (MA)
+### 8. Montserrat College of Art (MA)
 
 Score 0.466.
 
@@ -108,9 +96,9 @@ Why it ranks here:
 
 - net assets cover 0.7 years of expenses (2023)
 - endowment covers 0.3 years of expenses, $10,314 per FTE (2023)
-- the federal composite score is 2.50 (2025)
+- sector is 2 (2025)
 
-### 10. Roosevelt University (IL)
+### 9. Roosevelt University (IL)
 
 Score 0.447.
 
@@ -122,19 +110,7 @@ Why it ranks here:
 - net assets cover 1.0 years of expenses (2023)
 - sector is 2 (2025)
 
-### 11. Middlebury Institute of International Studies at Monterey (CA)
-
-Score 0.443.
-
-Endowment $1598.0 million in 2023 ($2.9 million per FTE). Fall headcount 526 in 2024 (undergraduate 12; graduate 514). FTE 555 in 2024. Fall headcount 688 in 2019 versus 526 in 2024 (-24%).
-
-Why it ranks here:
-
-- endowment covers 4.9 years of expenses, $1.2 million per FTE (2023)
-- net assets cover 5.2 years of expenses (2023)
-- sector is 2 (2025)
-
-### 12. Niagara University (NY)
+### 10. Niagara University (NY)
 
 Score 0.430.
 
@@ -143,10 +119,10 @@ Endowment $100.3 million in 2023 ($24,745 per FTE). Fall headcount 4,033 in 2024
 Why it ranks here:
 
 - net assets cover 1.8 years of expenses (2023)
-- the federal composite score is 2.50 (2025)
 - endowment covers 0.9 years of expenses, $23,811 per FTE (2023)
+- tuition is 58% of revenue (2023)
 
-### 13. Monroe University (NY)
+### 11. Monroe University (NY)
 
 Score 0.426.
 
@@ -155,10 +131,10 @@ Endowment not reported in 2023. Fall headcount 8,141 in 2024 (undergraduate 6,20
 Why it ranks here:
 
 - net assets cover 1.0 years of expenses
-- the federal composite score is 2.40 (2025)
-- the operating margin is +6% (2023)
+- the discount rate is 23% (2023)
+- enrollment is about 9,676 FTE (2024)
 
-### 14. Salem University (WV)
+### 12. Salem University (WV)
 
 Score 0.406.
 
@@ -170,7 +146,7 @@ Why it ranks here:
 - enrollment is about 1,007 FTE (2024)
 - tuition is 90% of revenue (2023)
 
-### 15. Hawaii Pacific University (HI)
+### 13. Hawaii Pacific University (HI)
 
 Score 0.403.
 
@@ -182,7 +158,7 @@ Why it ranks here:
 - endowment covers 0.5 years of expenses, $15,131 per FTE (2023)
 - the operating margin is -1% (2023)
 
-### 16. Davenport University (MI)
+### 14. Davenport University (MI)
 
 Score 0.400.
 
@@ -192,9 +168,9 @@ Why it ranks here:
 
 - net assets cover 1.3 years of expenses (2023)
 - endowment covers 0.4 years of expenses, $9,142 per FTE (2023)
-- the federal composite score is 2.30 (2025)
+- the operating margin is -2% (2023)
 
-### 17. Post University (CT)
+### 15. Post University (CT)
 
 Score 0.399.
 
@@ -202,11 +178,11 @@ Endowment not reported in 2023. Fall headcount 16,178 in 2024 (undergraduate 14,
 
 Why it ranks here:
 
-- the federal composite score is 2.10 (2025)
-- the operating margin is +3% (2023)
 - 0 of the last 5 years show a negative margin
+- enrollment is about 14,766 FTE (2024)
+- there are 31.6 students per staff member (2024)
 
-### 18. Wheeling University (WV)
+### 16. Wheeling University (WV)
 
 Score 0.398.
 
@@ -218,7 +194,7 @@ Why it ranks here:
 - endowment covers 0.2 years of expenses, $6,972 per FTE (2023)
 - tuition is 42% of revenue (2023)
 
-### 19. Talladega College (AL)
+### 17. Talladega College (AL)
 
 Score 0.382.
 
@@ -227,10 +203,10 @@ Endowment $2.6 million in 2023 ($3,790 per FTE). Fall headcount 760 in 2024 (und
 Why it ranks here:
 
 - net assets cover 2.3 years of expenses (2023)
-- the federal composite score is 3.00 (2025)
 - endowment covers 0.1 years of expenses, $3,032 per FTE (2023)
+- tuition is 20% of revenue (2023)
 
-### 20. Utica University (NY)
+### 18. Utica University (NY)
 
 Score 0.376.
 
@@ -240,9 +216,9 @@ Why it ranks here:
 
 - net assets cover 0.5 years of expenses (2023)
 - endowment covers 0.4 years of expenses, $10,407 per FTE (2023)
-- the federal composite score is 2.70 (2025)
+- sector is 2 (2025)
 
-### 21. Saint John's Seminary (MA)
+### 19. Saint John's Seminary (MA)
 
 Score 0.366.
 
@@ -254,7 +230,7 @@ Why it ranks here:
 - yield is 100% (2013)
 - endowment covers 6.0 years of expenses, $376,360 per FTE (2023)
 
-### 22. Concordia University-Chicago (IL)
+### 20. Concordia University-Chicago (IL)
 
 Score 0.358.
 
@@ -264,9 +240,9 @@ Why it ranks here:
 
 - net assets cover 0.9 years of expenses (2023)
 - endowment covers 0.5 years of expenses, $8,884 per FTE (2023)
-- the federal composite score is 2.10 (2025)
+- sector is 2 (2025)
 
-### 23. Arkansas Baptist College (AR)
+### 21. Arkansas Baptist College (AR)
 
 Score 0.355.
 
@@ -276,9 +252,9 @@ Why it ranks here:
 
 - net assets cover 2.1 years of expenses (2023)
 - tuition is 6% of revenue (2023)
-- the operating margin is +2% (2023)
+- sector is 2 (2025)
 
-### 24. Keystone College (PA)
+### 22. Keystone College (PA)
 
 Score 0.349.
 
@@ -290,7 +266,7 @@ Why it ranks here:
 - enrollment is about 905 FTE (2024)
 - the federal composite score is 0.40 (2025)
 
-### 25. Southwestern Christian College (TX)
+### 23. Southwestern Christian College (TX)
 
 Score 0.345.
 
@@ -302,7 +278,7 @@ Why it ranks here:
 - tuition is 19% of revenue (2023)
 - sector is 2 (2025)
 
-### 26. Carolina University (NC)
+### 24. Carolina University (NC)
 
 Score 0.340.
 
@@ -310,11 +286,11 @@ Endowment $386,000 in 2023 ($429 per FTE). Fall headcount 880 in 2024 (undergrad
 
 Why it ranks here:
 
-- the federal composite score is 3.00 (2025)
-- FTE enrollment changed +36% in one year (2024)
 - enrollment is about 899 FTE (2024)
+- the admit rate is 40% (2024)
+- tuition is 61% of revenue (2023)
 
-### 27. Hilbert College (NY)
+### 25. Hilbert College (NY)
 
 Score 0.334.
 
@@ -326,7 +302,7 @@ Why it ranks here:
 - endowment covers 0.2 years of expenses, $3,376 per FTE (2023)
 - enrollment is about 1,022 FTE (2024)
 
-### 28. Mid-Atlantic Christian University (NC)
+### 26. Mid-Atlantic Christian University (NC)
 
 Score 0.333.
 
@@ -338,7 +314,7 @@ Why it ranks here:
 - endowment covers 0.8 years of expenses, $37,076 per FTE (2023)
 - tuition is 13% of revenue (2023)
 
-### 29. Fairleigh Dickinson University-Metropolitan Campus (NJ)
+### 27. Fairleigh Dickinson University-Metropolitan Campus (NJ)
 
 Score 0.333.
 
@@ -347,10 +323,10 @@ Endowment $100.2 million in 2023 ($22,122 per FTE). Fall headcount 8,045 in 2024
 Why it ranks here:
 
 - net assets cover 1.1 years of expenses (2023)
-- the federal composite score is 3.00 (2025)
 - endowment covers 0.4 years of expenses, $24,306 per FTE (2023)
+- enrollment is about 4,531 FTE (2024)
 
-### 30. Yeshiva Ohr Elchonon Chabad West Coast Talmudical Seminary (CA)
+### 28. Yeshiva Ohr Elchonon Chabad West Coast Talmudical Seminary (CA)
 
 Score 0.332.
 
@@ -362,7 +338,7 @@ Why it ranks here:
 - yield is 100% (2024)
 - tuition is 38% of revenue (2023)
 
-### 31. Maharishi International University (IA)
+### 29. Maharishi International University (IA)
 
 Score 0.329.
 
@@ -374,7 +350,7 @@ Why it ranks here:
 - endowment covers 0.2 years of expenses, $5,001 per FTE (2023)
 - enrollment is about 2,219 FTE (2024)
 
-### 32. Huston-Tillotson University (TX)
+### 30. Huston-Tillotson University (TX)
 
 Score 0.327.
 
@@ -386,7 +362,7 @@ Why it ranks here:
 - endowment covers 0.4 years of expenses, $20,782 per FTE (2023)
 - tuition is 42% of revenue (2023)
 
-### 33. Grace Christian University (MI)
+### 31. Grace Christian University (MI)
 
 Score 0.325.
 
@@ -398,7 +374,7 @@ Why it ranks here:
 - tuition is 48% of revenue (2023)
 - sector is 2 (2025)
 
-### 34. University of Advancing Technology (AZ)
+### 32. University of Advancing Technology (AZ)
 
 Score 0.308.
 
@@ -407,10 +383,10 @@ Endowment not reported in 2023. Fall headcount 933 in 2024 (undergraduate 855; g
 Why it ranks here:
 
 - net assets cover 0.6 years of expenses
-- the federal composite score is 2.60 (2025)
-- the operating margin is +8% (2023)
+- enrollment is about 869 FTE (2024)
+- 0 of the last 5 years show a negative margin
 
-### 35. Ohio Dominican University (OH)
+### 33. Ohio Dominican University (OH)
 
 Score 0.308.
 
@@ -422,7 +398,7 @@ Why it ranks here:
 - endowment covers 0.6 years of expenses, $16,811 per FTE (2023)
 - enrollment is about 1,127 FTE (2024)
 
-### 36. Benedictine University (IL)
+### 34. Benedictine University (IL)
 
 Score 0.306.
 
@@ -432,9 +408,9 @@ Why it ranks here:
 
 - net assets cover 1.5 years of expenses (2023)
 - enrollment is about 2,864 FTE (2024)
-- the federal composite score is 2.70 (2025)
+- endowment is $11,932 per FTE (2023)
 
-### 37. Life Pacific University (CA)
+### 35. Life Pacific University (CA)
 
 Score 0.298.
 
@@ -443,10 +419,10 @@ Endowment $4.9 million in 2023 ($9,146 per FTE). Fall headcount 621 in 2024 (und
 Why it ranks here:
 
 - net assets cover 2.0 years of expenses (2023)
-- the federal composite score is 2.50 (2025)
 - endowment covers 0.3 years of expenses, $10,910 per FTE (2023)
+- tuition is 53% of revenue (2023)
 
-### 38. Shaw University (NC)
+### 36. Shaw University (NC)
 
 Score 0.291.
 
@@ -458,19 +434,7 @@ Why it ranks here:
 - enrollment is about 867 FTE (2024)
 - endowment covers 0.4 years of expenses, $16,549 per FTE (2023)
 
-### 39. Ottawa University-Surprise (AZ)
-
-Score 0.286.
-
-Endowment $25.9 million in 2023 ($31,074 per FTE). Fall headcount 912 in 2024 (undergraduate 837; graduate 75). FTE 833 in 2024. Fall headcount 806 in 2019 versus 912 in 2024 (+13%).
-
-Why it ranks here:
-
-- endowment covers 0.4 years of expenses, $33,792 per FTE (2023)
-- net assets cover 0.4 years of expenses (2023)
-- enrollment is about 833 FTE (2024)
-
-### 40. Inter American University of Puerto Rico-Metro (PR)
+### 37. Inter American University of Puerto Rico-Metro (PR)
 
 Score 0.277.
 
@@ -478,11 +442,11 @@ Endowment not reported in 2023. Fall headcount 4,101 in 2024 (undergraduate 2,71
 
 Why it ranks here:
 
-- the federal composite score is 3.00 (2025)
 - tuition is 54% of revenue (2023)
 - State high-school graduates, 5-year change is missing on the scored row
+- sector is 2 (2025)
 
-### 41. La Roche University (PA)
+### 38. La Roche University (PA)
 
 Score 0.271.
 
@@ -494,7 +458,7 @@ Why it ranks here:
 - endowment covers 0.4 years of expenses, $10,106 per FTE (2023)
 - enrollment is about 1,146 FTE (2024)
 
-### 42. Shasta Bible College and Graduate School (CA)
+### 39. Shasta Bible College and Graduate School (CA)
 
 Score 0.263.
 
@@ -504,9 +468,9 @@ Why it ranks here:
 
 - net assets cover 2.1 years of expenses (2023)
 - tuition is 22% of revenue (2023)
-- the federal composite score is 2.20 (2025)
+- yield is 83% (2024)
 
-### 43. Greenville University (IL)
+### 40. Greenville University (IL)
 
 Score 0.262.
 
@@ -518,7 +482,7 @@ Why it ranks here:
 - enrollment is about 1,069 FTE (2024)
 - endowment covers 0.9 years of expenses, $28,082 per FTE (2023)
 
-### 44. Paine College (GA)
+### 41. Paine College (GA)
 
 Score 0.258.
 
@@ -530,7 +494,7 @@ Why it ranks here:
 - net assets cover 1.1 years of expenses (2023)
 - tuition is 31% of revenue (2023)
 
-### 45. Indian Bible College (AZ)
+### 42. Indian Bible College (AZ)
 
 Score 0.258.
 
@@ -542,7 +506,7 @@ Why it ranks here:
 - tuition is 12% of revenue (2023)
 - 0 of the last 5 years show a negative margin
 
-### 46. Columbia International University (SC)
+### 43. Columbia International University (SC)
 
 Score 0.255.
 
@@ -554,7 +518,7 @@ Why it ranks here:
 - tuition is 38% of revenue (2023)
 - enrollment is about 2,136 FTE (2024)
 
-### 47. Christian Brothers University (TN)
+### 44. Christian Brothers University (TN)
 
 Score 0.254.
 
@@ -564,9 +528,9 @@ Why it ranks here:
 
 - net assets cover 1.8 years of expenses (2023)
 - enrollment is about 1,458 FTE (2024)
-- the federal composite score is 2.70 (2025)
+- tuition is 52% of revenue (2023)
 
-### 48. Upper Iowa University (IA)
+### 45. Upper Iowa University (IA)
 
 Score 0.252.
 
@@ -576,9 +540,9 @@ Why it ranks here:
 
 - net assets cover 0.6 years of expenses (2023)
 - enrollment is about 2,892 FTE (2024)
-- FTE enrollment changed +22% in one year (2024)
+- endowment is $9,225 per FTE (2023)
 
-### 49. Urshan University (MO)
+### 46. Urshan University (MO)
 
 Score 0.251.
 
@@ -588,9 +552,9 @@ Why it ranks here:
 
 - net assets cover 0.2 years of expenses (2023)
 - yield is 84% (2024)
-- the operating margin is +11% (2023)
+- sector is 2 (2025)
 
-### 50. La Salle University (PA)
+### 47. La Salle University (PA)
 
 Score 0.247.
 
@@ -601,4 +565,31 @@ Why it ranks here:
 - FTE moved from 4,470 in 2019 to 2,443 in 2024 (-45%)
 - the operating margin is -16% (2023)
 - tuition is 53% of revenue (2023)
+
+### 48. University of Providence (MT)
+
+Score 0.103.
+
+Endowment not reported. Fall headcount not reported (undergraduate not reported; graduate not reported). FTE 657 in 2024. Five-year fall headcount is not available.
+
+Why it ranks here:
+
+
+### 49. Principia College (IL)
+
+Score 0.046.
+
+Endowment $592.9 million in 2023 ($1.8 million per FTE). Fall headcount 339 in 2024 (undergraduate 339; graduate not reported). FTE 335 in 2024. Fall headcount 407 in 2019 versus 339 in 2024 (-17%).
+
+Why it ranks here:
+
+
+### 50. New Orleans Baptist Theological Seminary (LA)
+
+Score 0.011.
+
+Endowment not reported. Fall headcount not reported (undergraduate not reported; graduate not reported). FTE 1,476 in 2024. Five-year fall headcount is not available.
+
+Why it ranks here:
+
 

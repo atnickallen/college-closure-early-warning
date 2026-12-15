@@ -5,7 +5,9 @@ from pathlib import Path
 import pandas as pd
 
 from college_closure.explain import (
+    driver_is_reason,
     facts_html,
+    parent_artifact_reason,
     plain_driver,
     quality_flags,
     suspected_artifact,
@@ -86,6 +88,47 @@ def test_system_filing_is_an_artifact_even_when_another_feature_ranks_first():
     assert "155627" in reason
 
 
+def test_a_positive_contribution_on_enrollment_growth_is_not_a_reason():
+    assert not driver_is_reason("enr_pct_chg_10y", 0.589286, 0.089413)
+    assert not driver_is_reason("operating_margin", 0.13, 0.04)
+    assert not driver_is_reason("log_fte", 4.48, -0.2)
+    assert driver_is_reason("log_fte", 4.48, 0.592236)
+    panel = why_panel_html(
+        {"risk_score": 0.75, "top_driver_1": "FTE enrollment changed +59% over ten years (2024)"},
+        [
+            {"feature": "enr_pct_chg_10y", "raw_value": 0.589286, "contribution": 0.089413, "plain_driver": "FTE enrollment changed +59% over ten years (2024)"},
+            {"feature": "log_fte", "raw_value": 4.48, "contribution": 0.592, "plain_driver": "enrollment is about 89 FTE (2024)"},
+            {"feature": "endowment_per_fte", "raw_value": 1000, "contribution": -0.4, "plain_driver": "endowment is $1,000 per FTE (2023)"},
+        ],
+    )
+    assert "enrollment is about 89 FTE" in panel
+    assert "+59%" not in panel
+    assert "$1,000" not in panel
+
+
+def test_parent_endowment_is_not_shown_as_the_childs():
+    summary = {
+        "endowment_market_value": 146_740_768,
+        "endowment_year": 2023,
+        "endowment_per_fte_display": 1_648_772,
+        "endowment_scope": "parent filing",
+        "fall_headcount": 79,
+        "fall_year": 2024,
+        "fte_count": 89,
+        "fte_year": 2024,
+    }
+    facts = facts_html(summary)
+    assert "not reported for this campus" in facts
+    assert "146" not in facts
+    assert "1,648,772" not in facts
+    assert "1.6 million" not in facts
+    artifact, reason = suspected_artifact([], ["log_fte"], finance_from_parent=True, parent_name="Saint Vincent College", parent_unitid=215798)
+    assert artifact
+    assert reason == parent_artifact_reason("Saint Vincent College", 215798)
+    assert "215798" in reason
+    assert "parent-filing flag" in reason
+
+
 def test_endowment_block_is_outside_the_why_panel():
     summary = {
         "endowment_market_value": 592_903_744,
@@ -139,14 +182,19 @@ def test_committed_explanations_cover_the_residential_top_50():
     frame = pd.read_csv(root / "outputs" / "score_explanations.csv")
     assert frame["residential_rank"].nunique() == 50
     assert frame["feature"].nunique() == 39
-    assert 148016 not in set(frame["unitid"].astype(int))
-    assert {119058, 495280, 494685, 213367} <= set(frame["unitid"].astype(int))
-    assert 112084 not in set(frame["unitid"].astype(int))
-    seminary = frame[frame["unitid"] == 215813].iloc[0]
-    assert str(seminary["finance_from_parent"]).lower() in {"true", "yes", "1"}
-    assert int(seminary["finance_parent_unitid"]) == 215798
-    ottawa = frame[frame["unitid"] == 464226].iloc[0]
-    assert int(ottawa["finance_parent_unitid"]) == 155627
+    ids = set(frame["unitid"].astype(int))
+    assert 215813 not in ids
+    assert 119058 not in ids
+    assert 464226 not in ids
+    assert {148016, 180258, 159948, 495280, 494685, 213367} <= ids
+    assert 112084 not in ids
+    listed = frame[frame["plain_driver"].fillna("").astype(str).str.strip().ne("")]
+    listed = listed[~listed["plain_driver"].astype(str).str.lower().isin(["nan", "none"])]
+    assert (pd.to_numeric(listed["contribution"], errors="coerce") > 0).all()
+    parent = frame[frame["finance_from_parent"].astype(str).str.lower().isin(["true", "1", "1.0", "yes"])]
+    if not parent.empty:
+        assert parent["endowment_scope"].astype(str).str.contains("parent").all()
+        assert pd.to_numeric(parent["endowment_market_value"], errors="coerce").isna().all()
     page = (root / "outputs" / "top50_report.html").read_text(encoding="utf-8")
     assert page.count("Why it ranks here") == 50
     assert page.count("Endowment and enrollment") == 50
@@ -157,7 +205,8 @@ def test_committed_explanations_cover_the_residential_top_50():
     assert "Insufficient data" not in page
     assert "Left the list" not in page
     assert "finance from parent" not in page
-    assert "Principia College" not in page
+    assert "Principia College" in page
+    assert "592.9 million" in page
     libraries = pd.read_csv(root / "outputs" / "top50_libraries.csv")
     assert len(libraries) == 50
     assert set(libraries["physical_books"].astype(str)) != {""}
@@ -186,13 +235,13 @@ def test_committed_explanations_cover_the_residential_top_50():
     webster = top_status[top_status["unitid"].astype(int) == 179894]
     paine = top_status[top_status["unitid"].astype(int) == 140720]
     wheeling = top_status[top_status["unitid"].astype(int) == 238078]
-    rest = top_status[~top_status["unitid"].astype(int).isin({179894, 140720, 238078})]
+    rest = top_status[~top_status["unitid"].astype(int).isin({179894, 140720, 238078, 180258, 148016, 159948})]
     assert webster["checked_at"].astype(str).str.startswith("2026-12-14").all()
     assert paine["checked_at"].astype(str).str.startswith("2026-12-14").all()
     assert wheeling["checked_at"].astype(str).str.startswith("2026-12-14").all()
     assert rest["checked_at"].astype(str).str.startswith("2026-10-19").all()
     assert top_status["source_url"].astype(str).str.contains("http").all()
-    assert "$52.5M" in page
+    assert "Aug 20, 2027" in page
     assert "Luhr Library" in page
     assert "5.25 acres" in page
     assert "letter-from-keane-to-webster-groves.php" in page
@@ -205,6 +254,6 @@ def test_committed_explanations_cover_the_residential_top_50():
     assert "Carol Brigham" in page
     assert "Savoy Properties" not in page
     notes = (root / "outputs" / "score_explanations.md").read_text(encoding="utf-8")
-    assert "Saint Vincent Seminary" in notes
+    assert "Saint Vincent Seminary" not in notes
     assert "left the residential top 50" not in notes
     assert "Federal data: 2023-24 IPEDS" in notes

@@ -1123,7 +1123,9 @@ Configured feature columns not present in this run: {unused_txt}.
   use the last observed score (lagged) plus `composite_is_lagged`.
 - Parent/child finance: child campuses with $0/missing revenue inherit parent
   totals for ratio features and are flagged `finance_from_parent` so they are
-  not scored as empty shells.
+  not scored as empty shells. The flag is a reporting marker. Campuses with
+  `finance_from_parent` are left off the residential top 50. The published
+  booster was not refit, so held-out PR-AUC and recall@K are unchanged.
 - OPEID: FSA files often use a 6-digit root; joins use OPEID6 and prefer the
   main `…00` branch when disambiguating. Six-digit values are *not* left-padded
   to 8 (that would shift the root).
