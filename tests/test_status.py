@@ -582,7 +582,7 @@ def test_oct26_status_facts_keep_the_residential_ranking():
     current = pd.read_csv(ROOT / "outputs" / "status_current.csv", dtype=str).fillna("")
     libraries = pd.read_csv(ROOT / "outputs" / "top50_libraries.csv", dtype=str)
     assert list(libraries["residential_rank"].astype(int)) == list(range(1, 51))
-    assert int(libraries.loc[libraries["residential_rank"].astype(int) == 8, "unitid"].iloc[0]) == 179894
+    assert int(libraries.loc[libraries["residential_rank"].astype(int) == 7, "unitid"].iloc[0]) == 179894
     by_id = _by_unitid(current)
 
     webster = by_id.loc[179894]
@@ -670,9 +670,9 @@ def test_nov2_status_and_listings_omit_unverified_details():
     libraries = pd.read_csv(ROOT / "outputs" / "top50_libraries.csv", dtype=str)
     page = (ROOT / "outputs" / "top50_report.html").read_text(encoding="utf-8")
     assert list(libraries["residential_rank"].astype(int)) == list(range(1, 51))
-    assert int(libraries.loc[libraries["residential_rank"].astype(int) == 50, "unitid"].iloc[0]) == 213367
-    assert 180258 not in set(libraries["unitid"].astype(int))
-    assert "University of Providence" not in page
+    assert int(libraries.loc[libraries["residential_rank"].astype(int) == 50, "unitid"].iloc[0]) == 159948
+    assert int(libraries.loc[libraries["unitid"].astype(int) == 180258, "residential_rank"].iloc[0]) == 48
+    assert "University of Providence" in page
     by_id = _by_unitid(current)
 
     providence = by_id.loc[180258]
@@ -771,7 +771,7 @@ def test_nov9_limestone_and_anna_maria_are_current_and_the_top_50_is_unchanged()
     current = pd.read_csv(ROOT / "outputs" / "status_current.csv", dtype=str).fillna("")
     libraries = pd.read_csv(ROOT / "outputs" / "top50_libraries.csv", dtype=str)
     assert list(libraries["residential_rank"].astype(int)) == list(range(1, 51))
-    assert int(libraries.loc[libraries["residential_rank"].astype(int) == 50, "unitid"].iloc[0]) == 213367
+    assert int(libraries.loc[libraries["residential_rank"].astype(int) == 50, "unitid"].iloc[0]) == 159948
     assert 218238 not in set(libraries["unitid"].astype(int))
     assert 164492 not in set(libraries["unitid"].astype(int))
     by_id = _by_unitid(current)
@@ -813,7 +813,7 @@ def test_nov16_status_rows_leave_the_top_50_unchanged():
     current = pd.read_csv(ROOT / "outputs" / "status_current.csv", dtype=str).fillna("")
     libraries = pd.read_csv(ROOT / "outputs" / "top50_libraries.csv", dtype=str)
     assert list(libraries["residential_rank"].astype(int)) == list(range(1, 51))
-    assert int(libraries.loc[libraries["residential_rank"].astype(int) == 50, "unitid"].iloc[0]) == 213367
+    assert int(libraries.loc[libraries["residential_rank"].astype(int) == 50, "unitid"].iloc[0]) == 159948
     library_ids = set(libraries["unitid"].astype(int))
     by_id = _by_unitid(current)
 
@@ -918,8 +918,8 @@ def test_nov23_status_labels_and_prices():
     current = pd.read_csv(ROOT / "outputs" / "status_current.csv", dtype=str).fillna("")
     libraries = pd.read_csv(ROOT / "outputs" / "top50_libraries.csv", dtype=str)
     assert list(libraries["residential_rank"].astype(int)) == list(range(1, 51))
-    assert int(libraries.loc[libraries["residential_rank"].astype(int) == 50, "unitid"].iloc[0]) == 213367
-    assert int(libraries.loc[libraries["unitid"].astype(int) == 140720, "residential_rank"].iloc[0]) == 44
+    assert int(libraries.loc[libraries["residential_rank"].astype(int) == 50, "unitid"].iloc[0]) == 159948
+    assert int(libraries.loc[libraries["unitid"].astype(int) == 140720, "residential_rank"].iloc[0]) == 41
     by_name = current.set_index(current["inst_name"])
     by_id = current.set_index(current["unitid"].astype(str))
 
@@ -1009,7 +1009,7 @@ def test_dec7_limestone_core_campus_is_not_treated_as_closed_and_anna_maria_lot_
     current = pd.read_csv(ROOT / "outputs" / "status_current.csv", dtype=str).fillna("")
     libraries = pd.read_csv(ROOT / "outputs" / "top50_libraries.csv", dtype=str)
     assert list(libraries["residential_rank"].astype(int)) == list(range(1, 51))
-    assert int(libraries.loc[libraries["residential_rank"].astype(int) == 50, "unitid"].iloc[0]) == 213367
+    assert int(libraries.loc[libraries["residential_rank"].astype(int) == 50, "unitid"].iloc[0]) == 159948
     by_id = _by_unitid(current)
 
     limestone = by_id.loc[218238]
@@ -1067,10 +1067,10 @@ def test_dec14_status_notes_and_top50_rank():
     current = pd.read_csv(ROOT / "outputs" / "status_current.csv", dtype=str).fillna("")
     libraries = pd.read_csv(ROOT / "outputs" / "top50_libraries.csv", dtype=str)
     assert list(libraries["residential_rank"].astype(int)) == list(range(1, 51))
-    assert int(libraries.loc[libraries["residential_rank"].astype(int) == 8, "unitid"].iloc[0]) == 179894
-    assert int(libraries.loc[libraries["residential_rank"].astype(int) == 18, "unitid"].iloc[0]) == 238078
-    assert int(libraries.loc[libraries["residential_rank"].astype(int) == 44, "unitid"].iloc[0]) == 140720
-    assert int(libraries.loc[libraries["residential_rank"].astype(int) == 50, "unitid"].iloc[0]) == 213367
+    assert int(libraries.loc[libraries["residential_rank"].astype(int) == 7, "unitid"].iloc[0]) == 179894
+    assert int(libraries.loc[libraries["residential_rank"].astype(int) == 16, "unitid"].iloc[0]) == 238078
+    assert int(libraries.loc[libraries["residential_rank"].astype(int) == 41, "unitid"].iloc[0]) == 140720
+    assert int(libraries.loc[libraries["residential_rank"].astype(int) == 50, "unitid"].iloc[0]) == 159948
     by_id = _by_unitid(current)
     by_name = current.set_index(current["inst_name"])
 

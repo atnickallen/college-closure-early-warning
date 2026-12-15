@@ -145,9 +145,20 @@ def _flag_true(value) -> bool:
     return bool(value)
 
 
+def _parent_finance(row: pd.Series | dict) -> bool:
+    """True when the scored finance ratios are the parent filer's, not this campus's."""
+    return _flag_true(row.get("finance_from_parent"))
+
+
 def acquisition_ready(row: pd.Series | dict) -> bool:
-    """Still operating, residential, own campus, and not missing core finance."""
+    """Still operating, residential, own campus, and not missing core finance.
+
+    A campus whose finance is copied from a parent filing is a reporting
+    artifact, not evidence about that campus, so it is not acquisition-ready.
+    """
     if _flag_true(row.get("insufficient_data")):
+        return False
+    if _parent_finance(row):
         return False
     if operating_bucket(row) != OPEN_BUCKET:
         return False
@@ -174,6 +185,8 @@ def exclusion_reason(row: pd.Series | dict) -> str:
         return "no standalone campus"
     if own != "yes":
         return "campus not confirmed"
+    if _parent_finance(row):
+        return "finance reported under a parent campus"
     return ""
 
 
