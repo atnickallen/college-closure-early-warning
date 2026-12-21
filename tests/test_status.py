@@ -592,13 +592,11 @@ def test_oct26_status_facts_keep_the_residential_ranking():
     assert webster["status"] == "operating"
     assert webster["property_disposition"] == "listed"
     assert webster["sale_price_published"] == ""
-    assert "5.25 acres" in webster_text
     assert "Luhr Library" in webster_text
-    assert "letter-from-keane-to-webster-groves.php" in webster_text
-    assert "Savoy" not in webster_text
+    assert "Savoy Properties" in webster_text
     assert "Weiler" not in webster_text
-    assert "Dec 15, 2026" in webster_text
-    assert "HPC081126-1" in webster_text
+    assert "Jan 5, 2027" in webster_text
+    assert "7:30 p.m." in webster_text
 
     anna = by_id.loc[164492]
     anna_text = " ".join(anna[["status_detail", "sold_listed_details", "source_url"]].astype(str))
@@ -614,10 +612,13 @@ def test_oct26_status_facts_keep_the_residential_ranking():
 
     laboure = by_id.loc[165264]
     assert laboure["sale_price_published"] == "$11.75M"
-    assert "168-45" in laboure["status_detail"]
-    assert "4.7 acres" in laboure["status_detail"]
-    assert "Dec 15" in laboure["status_detail"]
-    assert "mvknh6i5" in laboure["source_url"]
+    assert laboure["property_disposition"] == "listed"
+    assert "$11,750,000" in laboure["status_detail"]
+    assert "$11.75M" in laboure["status_detail"]
+    assert "2,475" in laboure["status_detail"]
+    assert "1,403" in laboure["status_detail"]
+    assert "Dec 15, 2026" in laboure["status_detail"]
+    assert "milton-voters-approve-purchase-of-laboure" in laboure["source_url"]
 
     andrews = by_id.loc[199698]
     andrews_text = andrews["status_detail"] + " " + andrews["sold_listed_details"]
@@ -928,13 +929,13 @@ def test_nov23_status_labels_and_prices():
     assert mansfield["status"] == "operating"
     assert mansfield["unitid"] == ""
     assert mansfield["sale_price_published"] == ""
-    assert mansfield["status_badge"] == "Open · Closure ordered by summer 2028 (PASSHE wind-down plan)"
-    assert "Nov 17, 2026" in mansfield_text
-    assert "Dec 8, 2026" in mansfield_text
-    assert "June 30, 2028" in mansfield_text
-    assert "Feb 10, 2027" in mansfield_text
-    assert "passhe-moves-to-close-commonwealth-universitys-mansfield-campus" in mansfield_text
-    assert "state-official-calls-for-plan-to-close-pa-university" in mansfield_text
+    assert mansfield["status_badge"] == "Open"
+    assert "April 2027" in mansfield_text
+    assert "Kate Shaw" in mansfield_text
+    assert "spring 2027" in mansfield_text
+    assert "vote has not happened" in mansfield_text.lower()
+    assert "closure was not approved" in mansfield_text.lower()
+    assert "state-system-delays-vote-on-closing-mansfield-campus" in mansfield_text
 
     bacone = by_id.loc["206817"]
     bacone_text = " ".join(
@@ -989,10 +990,10 @@ def test_nov23_status_labels_and_prices():
     hampshire_text = hampshire["status_detail"] + " " + hampshire["source_url"]
     assert hampshire["status"] == "operating"
     assert hampshire["buyer_or_broker"] == ""
-    assert "6-0" in hampshire_text
-    assert "Nov 18, 2026" in hampshire_text
+    assert "Dec 18, 2026" in hampshire_text
+    assert "800 acres" in hampshire_text
     assert "no buyer" in hampshire_text.lower()
-    assert "planning-board-rejects-moratorium-for-hampshire-college" in hampshire_text
+    assert "hampshire-college-holds-final-commencement-in-amherst" in hampshire_text
     assert 166018 not in set(libraries["unitid"].astype(int))
 
     paine = by_id.loc["140720"]
@@ -1077,17 +1078,16 @@ def test_dec14_status_notes_and_top50_rank():
     webster = by_id.loc[179894]
     webster_text = webster["status_detail"] + " " + webster["sold_listed_details"] + " " + webster["source_url"]
     assert webster["property_disposition"] == "listed"
-    assert webster["buyer_or_broker"] == ""
-    assert webster["status_badge"] == "Open · Campus listed for sale"
-    assert webster["checked_at"] == "2026-12-14"
-    assert "Dec 15, 2026" in webster_text
-    assert "6:30 p.m." in webster_text
-    assert "HPC081126-1" in webster_text
+    assert webster["buyer_or_broker"] == "Savoy Properties"
+    assert webster["status_badge"] == "Open · Campus listed for sale (Savoy Properties)"
+    assert webster["checked_at"] == "2026-12-21"
+    assert "Jan 5, 2027" in webster_text
+    assert "7:30 p.m." in webster_text
     assert "455 E. Lockwood Ave" in webster_text
     assert "no asking price" in webster_text.lower()
     assert "no buyer" in webster_text.lower()
-    assert "AgendaCenter/ViewFile/Agenda/_12152026-2312" in webster_text
-    assert "Savoy" not in webster_text
+    assert "no book collection" in webster_text.lower()
+    assert "newsflash/Home/Detail/1567" in webster_text
 
     paine = by_id.loc[140720]
     assert paine["status"] == "operating"
@@ -1131,15 +1131,14 @@ def test_dec14_status_notes_and_top50_rank():
 
     mansfield = by_name.loc["Commonwealth University of Pennsylvania - Mansfield campus"]
     mansfield_text = mansfield["status_detail"] + " " + mansfield["status_badge"] + " " + mansfield["source_url"]
-    assert mansfield["status_badge"] == "Open · Closure ordered by summer 2028 (PASSHE wind-down plan)"
-    assert mansfield["checked_at"] == "2026-12-14"
-    assert "Dec 16, 2026" in mansfield_text
-    assert "8:30 a.m." in mansfield_text
-    assert "preliminary injunction" in mansfield_text
-    assert "Dec 10, 2026" in mansfield_text
-    assert "the vote happened" not in mansfield_text.lower()
+    assert mansfield["status_badge"] == "Open"
+    assert mansfield["checked_at"] == "2026-12-21"
+    assert "April 2027" in mansfield_text
+    assert "Kate Shaw" in mansfield_text
+    assert "vote has not happened" in mansfield_text.lower()
+    assert "closure was not approved" in mansfield_text.lower()
     assert "voted to close" not in mansfield_text.lower()
-    assert "five-northern-tier-counties-school-district-sue-to-block-mansfield" in mansfield_text
+    assert "state-system-delays-vote-on-closing-mansfield-campus" in mansfield_text
 
     asl = by_id.loc[432348]
     asl_text = asl["status_detail"] + " " + asl["source_url"]
@@ -1183,6 +1182,75 @@ def test_dec14_status_notes_and_top50_rank():
     assert "not open to private buyers" in park["status_detail"].lower()
     assert "not a completed merger" in park["status_detail"].lower()
     assert "university-of-arkansas-system-board-green-lights-merger-plans-with-national/876351" in park["source_url"]
+
+
+def test_dec21_status_notes_and_top50_rank():
+    """Dec 21 notes are current, and the published top 50 order is unchanged."""
+    current = pd.read_csv(ROOT / "outputs" / "status_current.csv", dtype=str).fillna("")
+    libraries = pd.read_csv(ROOT / "outputs" / "top50_libraries.csv", dtype=str)
+    assert list(libraries["residential_rank"].astype(int)) == list(range(1, 51))
+    assert int(libraries.loc[libraries["residential_rank"].astype(int) == 7, "unitid"].iloc[0]) == 179894
+    assert int(libraries.loc[libraries["residential_rank"].astype(int) == 48, "unitid"].iloc[0]) == 180258
+    assert int(libraries.loc[libraries["residential_rank"].astype(int) == 50, "unitid"].iloc[0]) == 159948
+    by_id = _by_unitid(current)
+    by_name = current.set_index(current["inst_name"])
+
+    providence = by_id.loc[180258]
+    providence_text = providence["status_detail"] + " " + providence["library_notes"] + " " + providence["source_url"]
+    assert providence["status"] == "operating"
+    assert providence["property_disposition"] == "not_applicable"
+    assert providence["status_badge"] == "Open"
+    assert providence["checked_at"] == "2026-12-21"
+    assert "Dec 16, 2026" in providence_text
+    assert "University of Mary" in providence_text
+    assert "nine undergraduate" in providence_text
+    assert "one graduate" in providence_text
+    assert "45,466" in providence_text
+    assert "university-mary-offers-university-providence-students-path-forward-faith" in providence_text
+
+    rose = by_id.loc[195234]
+    rose_text = rose["status_detail"] + " " + rose["source_url"] + " " + rose["status_badge"]
+    assert rose["status"] == "closed"
+    assert rose["property_disposition"] == "institutional_sale"
+    assert rose["sale_price_published"] == "$3M"
+    assert rose["status_badge"] == "Closed · Building sale approved ($3M, St. Peter's Hospital Foundation)"
+    assert rose["checked_at"] == "2026-12-21"
+    assert "56,000-square-foot" in rose_text
+    assert "1009 Madison Ave" in rose_text
+    assert "$4M" in rose_text
+    assert "90-day" in rose_text
+    assert "land-authority-sells-former-saint-rose-building-22583740" in rose_text
+
+    troy = by_name.loc["Troy University - Montgomery campus"]
+    troy_text = troy["status_detail"] + " " + troy["source_url"]
+    assert troy["unitid"] == ""
+    assert troy["status"] == "operating"
+    assert troy["property_disposition"] == "listed"
+    assert troy["sale_price_published"] == ""
+    assert troy["status_badge"] == "Open · Montgomery campus buildings approved for sale"
+    assert troy["checked_at"] == "2026-12-21"
+    assert "Dec 14, 2026" in troy_text
+    assert "8-1" in troy_text
+    assert "Whitley Hall" in troy_text
+    assert "Bartlett Hall" in troy_text
+    assert "troy-university-board-votes-sell-montgomery-campus-property" in troy_text
+
+    usf = by_name.loc["Former USF Sarasota-Manatee campus"]
+    usf_text = usf["status_detail"] + " " + usf["source_url"] + " " + usf["status_badge"]
+    assert usf["unitid"] == ""
+    assert usf["property_disposition"] == "institutional_sale"
+    assert usf["sale_price_published"] == ""
+    assert usf["status_badge"] == "Institutional transfer · Acquisition financing closed (New College of Florida)"
+    assert usf["checked_at"] == "2026-12-21"
+    assert "Dec 16, 2026" in usf_text
+    assert "32-acre" in usf_text
+    assert "Dec 31, 2026" in usf_text
+    assert "ncf-completes-landmark-financial-agreement" in usf_text
+
+    limestone = by_id.loc[218238]
+    assert limestone["status_badge"] == "Closed · Campus sale pending court confirmation (HTC Global Services)"
+    assert "confirmed" not in limestone["status_badge"].lower()
+    assert "approved" not in limestone["status_badge"].lower()
 
 
 def test_run_status_check_does_not_rewrite_the_curated_file(tmp_path):

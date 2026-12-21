@@ -458,6 +458,8 @@ def _listed_bit(note: str, buyer: str, price: str = "") -> str:
     lowered = note.lower()
     if buyer and price in {"$1", "$5.25M"} and "trustees approved" in lowered:
         return f"Campus sale approved ({price}, {buyer})"
+    if "montgomery campus buildings approved for sale" in lowered:
+        return "Montgomery campus buildings approved for sale"
     if buyer and ("purchase agreement" in lowered or "due diligence" in lowered or "under contract" in lowered):
         return f"Campus under contract ({buyer})"
     if buyer and "approved selling" in lowered:
@@ -499,6 +501,7 @@ def status_badge(row: pd.Series | dict[str, Any]) -> str:
     status = _blank(getter("status"))
     prop = _blank(getter("property_disposition"))
     buyer = _named_buyer(_blank(getter("buyer_or_broker")))
+    price = _blank(getter("sale_price_published"))
     when = sale_year_label(getter("event_date"))
     note = _sale_note(getter)
     parts: list[str] = []
@@ -508,6 +511,8 @@ def status_badge(row: pd.Series | dict[str, Any]) -> str:
         STATUS_CLOSED: "Closed",
         STATUS_MERGED: "Acquired",
     }
+    if "acquisition financing closed" in note.lower() and buyer:
+        return f"Institutional transfer · Acquisition financing closed ({buyer})"
     if status in labels:
         label = labels[status]
         if status == STATUS_MERGED and buyer:
@@ -525,6 +530,8 @@ def status_badge(row: pd.Series | dict[str, Any]) -> str:
         parts.append(bit)
     elif prop == PROP_LISTED:
         parts.append(_listed_bit(note, buyer, _blank(getter("sale_price_published"))))
+    elif prop == PROP_INSTITUTIONAL and buyer and price and "approved a" in note.lower() and "sale" in note.lower():
+        parts.append(f"Building sale approved ({price}, {buyer})")
     else:
         closure = _closure_bit(note)
         if closure:

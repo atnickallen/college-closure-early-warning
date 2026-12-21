@@ -236,15 +236,15 @@ def test_committed_explanations_cover_the_residential_top_50():
     paine = top_status[top_status["unitid"].astype(int) == 140720]
     wheeling = top_status[top_status["unitid"].astype(int) == 238078]
     rest = top_status[~top_status["unitid"].astype(int).isin({179894, 140720, 238078, 180258, 148016, 159948})]
-    assert webster["checked_at"].astype(str).str.startswith("2026-12-14").all()
+    assert webster["checked_at"].astype(str).str.startswith("2026-12-21").all()
     assert paine["checked_at"].astype(str).str.startswith("2026-12-14").all()
     assert wheeling["checked_at"].astype(str).str.startswith("2026-12-14").all()
     assert rest["checked_at"].astype(str).str.startswith("2026-10-19").all()
     assert top_status["source_url"].astype(str).str.contains("http").all()
     assert "Aug 20, 2027" in page
     assert "Luhr Library" in page
-    assert "5.25 acres" in page
-    assert "letter-from-keane-to-webster-groves.php" in page
+    assert "Jan 5, 2027" in page
+    assert "Savoy Properties" in page
     assert "Indigenous Bible College" in page
     assert "Urshan University" in page
     assert "state financial-aid" in page
@@ -252,7 +252,7 @@ def test_committed_explanations_cover_the_residential_top_50():
     assert "San Diego Christian" not in page
     assert "La Salle University" in page
     assert "Carol Brigham" in page
-    assert "Savoy Properties" not in page
+    assert "Master Teach-Out Agreement" in page
     notes = (root / "outputs" / "score_explanations.md").read_text(encoding="utf-8")
     assert "Saint Vincent Seminary" not in notes
     assert "left the residential top 50" not in notes
