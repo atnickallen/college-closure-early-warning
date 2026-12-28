@@ -898,18 +898,21 @@ def test_nov16_status_rows_leave_the_top_50_unchanged():
     assert wells["status_badge"] == "Closed · Campus under contract (Paul Warshauer / New Vision 4 Wells)"
     assert "Oct 30, 2026" in wells_text
     assert "Paul Warshauer / New Vision 4 Wells" in wells_text
-    assert "due diligence" in wells_text.lower()
     assert "Feb 15, 2027" in wells_text
     assert "Hiawatha Institute" in wells_text
     assert "$12.5M" in wells_text
-    assert "December" in wells_text
+    assert "Dec 21, 2026" in wells_text
+    assert "Darius Lind" in wells_text
+    assert "Jan 7, 2027" in wells_text
+    assert "December hearing" not in wells_text
     assert "113-acre" in wells_text
     assert "$60M" in wells_text
     assert "Main Building" in wells_text
     assert "no demolition" in wells_text.lower()
     assert "wxxinews.org/local-news/2026-11-02/wells-college-finds-new-buyer-for-historic-campus" in wells_text
     assert "article_051c4cdb-61c5-4134-b41f-86dc1fa63d17" in wells_text
-    assert "Supreme Court" not in wells_text
+    assert "fingerlakes1.com/2026/12/21/judge-keeps-hiawathas-challenge-to-canceled-wells-college-sale-alive" in wells_text
+    assert "does not approve the Warshauer sale" in wells_text
     assert "market-rate" not in wells_text.lower()
     assert 197230 not in library_ids
 
@@ -1200,13 +1203,16 @@ def test_dec21_status_notes_and_top50_rank():
     assert providence["status"] == "operating"
     assert providence["property_disposition"] == "not_applicable"
     assert providence["status_badge"] == "Open"
-    assert providence["checked_at"] == "2026-12-21"
+    assert providence["checked_at"] == "2026-12-28"
     assert "Dec 16, 2026" in providence_text
     assert "University of Mary" in providence_text
     assert "nine undergraduate" in providence_text
     assert "one graduate" in providence_text
     assert "45,466" in providence_text
     assert "university-mary-offers-university-providence-students-path-forward-faith" in providence_text
+    assert "Dec 22, 2026" in providence_text
+    assert "Carroll College" in providence_text
+    assert "carroll-establishes-teach-out-agreement-support-u-providence-students" in providence_text
 
     rose = by_id.loc[195234]
     rose_text = rose["status_detail"] + " " + rose["source_url"] + " " + rose["status_badge"]
